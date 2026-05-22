@@ -1,0 +1,26 @@
+Preliminary Research Question:
+“How have Japanese singers and musical groups changed their roles and participation in anime opening‑theme production throughout the Heisei era (1990–2020)?”
+
+Vision for a Potential Network Graph and Map (and why these methods are useful):
+For the network graph, each contributor—such as composers, lyricists, and singers—would be represented as a node. When multiple contributors work on the same opening theme, they would be fully connected, forming edges among all collaborators. This structure allows us to analyze node centrality: contributors with higher closeness or degree centrality would be interpreted as more influential or more frequently involved in OP music production.
+
+For the maps, we would select the most central or influential artists identified from the graph. One map could visualize their birthplaces to see whether key contributors originate from similar regions. Another map could plot their international activity—such as concerts or events in countries like the US or China—to explore whether highly central contributors also have broader global influence.
+
+All graphs and maps would be created separately for three time periods—1990–1999 (early), 2000–2009 (mid), and 2010–2020 (late)—to visually track how roles and participation evolve across the Heisei era.
+
+Preliminary Plan for Data Collection (nodes & edges): 
+We plan to use the 'AnimeThemes API' (https://api-docs.animethemes.moe/)) to gather metadata on anime opening themes, as it provides extensive and freely accessible information. After filtering songs to the target years, we will construct a contributor table with attributes such as the number of songs each artist worked on. This dataset will form the basis for building the network graph.
+
+For the maps, we will manually select several key artists and gather biographical and activity information from online sources. These data points will then be used to generate geographic visualizations.
+
+--- comment below ---
+
+Focusing on anime opening songs makes for an interesting project.
+
+The API is a good find and makes the project manageable.
+
+One question would of course be the definition of "influence" - when it comes to global visibility, providing a single opening song to Death Note was worth more then contributing to 20 different niche anime. But I guess your influence would be more about connectedness within the anime industry, which will be very interesting.
+
+Offering three time splits could work out nicely. But at the same time, this could also skew your results, if someone was active in the last years of decade A and first years of decade B, their influence would be more hidden. Play around with both options (time sections or joint graph) and see how it plays out.
+
+Best of success.
