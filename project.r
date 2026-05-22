@@ -225,7 +225,7 @@ dev.off()
 # ============================================================
 
 # Load world map (same geojson used in the GIS exercise)
-world_map <- st_read(file.path(PROJECT_PATH, "sample_code", "Applied GIS", "borders_world.geojson"))
+world_map <- st_read(file.path(PROJECT_PATH, "borders_world.geojson"))
 
 # Dynamically select top 5 artists by degree from each period
 top5_early <- early_centralities |> arrange(desc(degree)) |> head(5) |> mutate(period = "1990-1999")
