@@ -469,6 +469,8 @@ plot_artist_events <- function(artist_name, period_label, wmap) {
       colorRampPalette(c("#2166AC", "#D6604D"))(nrow(ev_japan)),
       ev_japan$event
     )
+    # Look up birthplace for this artist from the global birthplace_lookup table
+    bp <- birthplace_lookup |> filter(artist == artist_name)
     fname <- file.path(PROJECT_PATH, "plots", paste0("map_events_japan_", period_label, ".png"))
     png(fname, width = 2400, height = 2000, res = 150)
     plot(st_geometry(wmap),
@@ -477,10 +479,18 @@ plot_artist_events <- function(artist_name, period_label, wmap) {
          col  = "lightgrey", border = "white")
     plot(st_geometry(ev_japan_sf), add = TRUE, pch = 17, cex = 2,
          col = japan_cols[ev_japan_sf$event])
+    # Overlay birthplace as a gold star if coordinates are available
+    if (nrow(bp) > 0) {
+      bp_sf <- st_as_sf(bp, coords = c("lon", "lat"), crs = 4326)
+      plot(st_geometry(bp_sf), add = TRUE, pch = 8, cex = 3, col = "#FF8C00", lwd = 2)
+    }
     legend("topright",
-           legend = names(japan_cols),
-           col    = japan_cols,
-           pch    = 17,
+           legend = c(names(japan_cols),
+                      if (nrow(bp) > 0) paste0("Birthplace: ", artist_name)),
+           col    = c(japan_cols,
+                      if (nrow(bp) > 0) "#FF8C00"),
+           pch    = c(rep(17, length(japan_cols)),
+                      if (nrow(bp) > 0) 8),
            title  = "Events",
            pt.cex = 1.2,
            bty    = "n",
